@@ -1,0 +1,14 @@
+/* Cece's theme: salmon pink and cats. Real salmon is too light for white letters, so the words on it are dark */
+:root[data-look=salmon]{--sal:light-dark(#ffa494,#84413f);--salt:light-dark(#6d2331,#ffe6de);--salp:light-dark(#fff3ef,#4d2729)}
+:root[data-look=salmon] #menu{background:linear-gradient(light-dark(#ffb1a2b8,#6b3335dc),light-dark(#ff9a89c8,#55282bdc)),var(--wall) 50% 0,var(--sal)}
+:root[data-look=salmon] header{background:var(--sal);color:var(--salt)}:root[data-look=salmon] header::after{background-image:radial-gradient(circle at 50% 0,var(--sal) calc(8.500px*var(--u)),transparent calc(9px*var(--u)))}:root[data-look=salmon] header button{background:light-dark(#fff,#4d2729);color:var(--salt)}
+:root[data-look=salmon] #hm h1{color:var(--salt);text-shadow:0 2px 0 light-dark(#ffe0d8,#3b1a1d)}
+:root[data-look=salmon] #hmhi,:root[data-look=salmon] #love{background:var(--salp);color:var(--salt)}
+:root[data-look=salmon] #hm .hml{color:var(--salt);text-shadow:none}:root[data-look=salmon] .hml::after{background:linear-gradient(90deg,currentColor,transparent);opacity:.4}
+:root[data-look=salmon] #kpb{color:var(--salt);text-shadow:none;opacity:1}:root[data-look=salmon] #hm #snd{background:var(--salp);color:var(--salt)}:root[data-look=salmon] #hmr{color:#fff}
+/* Her card of the day has ears */
+:root[data-look=salmon] .hmc{position:relative;margin-top:calc(22px*var(--u))}
+:root[data-look=salmon] .hmc::before,:root[data-look=salmon] .hmc::after{content:"";position:absolute;top:calc(-25px*var(--u));width:calc(58px*var(--u));height:calc(44px*var(--u));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 44'%3E%3Cpath d='M15 34Q15 19 20 13Q31 19 40 32Z' fill='%23ff9c8d'/%3E%3C/svg%3E") 0 0/100% 100%,var(--bg);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 44'%3E%3Cpath d='M5 44Q4 14 12 4Q15 0 20 3Q42 14 54 32V44Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 44'%3E%3Cpath d='M5 44Q4 14 12 4Q15 0 20 3Q42 14 54 32V44Z'/%3E%3C/svg%3E") 0 0/100% 100%;pointer-events:none;z-index:-1}
+:root[data-look=salmon] .hmc{z-index:0}:root[data-look=salmon] .hmc::before{left:calc(18px*var(--u))}:root[data-look=salmon] .hmc::after{right:calc(18px*var(--u));transform:scaleX(-1)}
+:root[data-look=salmon] #hm #orn{display:none}
+:root[data-look=salmon] #hmp{background:linear-gradient(light-dark(#ff9d8d,#a8524f),light-dark(#f77d6e,#84413f));color:light-dark(#4f1521,#fff);box-shadow:0 1px 0 #ffffff70 inset,0 calc(12px*var(--u)) calc(20px*var(--u)) calc(-12px*var(--u)) #c5485a}
