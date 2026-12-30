@@ -121,6 +121,8 @@ header button:focus-visible{outline-color:#fff}
 #keys{display:grid;gap:calc(7px*var(--u))}
 #keys div{display:flex;gap:calc(5px*var(--u));justify-content:center}
 #keys button{flex:1 1 0;max-width:calc(52px*var(--u));height:calc(56px*var(--u));padding:0;border-radius:calc(6px*var(--u));background:var(--key);font-size:calc(21px*var(--u));font-weight:600;text-transform:uppercase}
+/* A letter that is not in the word: flat, faded, crossed out, and it no longer types */
+#keys button.no{position:relative;background:none!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 16%,#0000)!important;color:color-mix(in srgb,var(--ink) 40%,var(--bg));font-weight:500;cursor:default;transform:scale(.88)}#keys button.no::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(to top right,#0000 calc(50% - 1.4px),color-mix(in srgb,var(--ink) 46%,var(--bg)) calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1.4px))}#keys button.no:active{transform:scale(.88)}
 #keys button.wide{flex:1.8 1 0;max-width:calc(86px*var(--u));font-size:calc(15px*var(--u));text-transform:none}
 #end{min-height:calc(182px*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4px*var(--u));text-align:center}
 #was{font-size:calc(17px*var(--u));line-height:1.25;text-wrap:balance}
@@ -1114,8 +1116,8 @@ const OK={en:split(window.WORDS_EN),es:split(window.WORDS_ES)};
 const DAYW={en:(window.DAY_EN||'').split(' '),es:(window.DAY_ES||'').split(' ')};
 for(const l in LIST)for(const w of[...LIST[l],...DAYW[l],...HARD[l]])OK[l].add(w);
 const T={
-en:{lang:'English word',wins:'Wins',short:'Not enough letters',bad:'Not in the word list',start:'Guess the 5-letter word',enter:'Enter',del:'Delete',won:['First try?! Suspicious.','Two tries? Show-off.','Nice one, Abu.','Solid. Very solid.','Cutting it close, Abu.','Last try?! My heart.'],lost:'That one was unfair. Blame me.',was:'The word was ',free:'Free play',other:'Spanish daily',again:'Play again',swap:'Play in Spanish',hint:'Hint',spot:(n,l)=>`Hint: letter ${n} is ${l}`,enough:'That’s all you get. Good luck!',cheat:['Abu! Are you cheating?!','Two hints in one round? I’m telling the whole family.','OK, I’ll behave'],states:{yes:'right spot',near:'other spot',no:'not in word'}},
-es:{lang:'Palabra en español',wins:'Ganadas',short:'Faltan letras',bad:'No está en la lista',start:'Adivina la palabra de 5 letras',enter:'Enviar',del:'Borrar',won:['¿¡A la primera!? Sospechoso.','¿En dos? Presumido.','Muy bien, Abu.','Nada mal, nada mal.','Por poquito, Abu.','¿¡En el último!? Qué susto.'],lost:'Esa estuvo difícil. Échame la culpa.',was:'La palabra era ',free:'Juego libre',other:'Diaria en inglés',again:'Jugar otra vez',swap:'Jugar en inglés',hint:'Pista',spot:(n,l)=>`Pista: la letra ${n} es ${l}`,enough:'Ya no hay más. ¡Suerte!',cheat:['¡Abu! ¿Haciendo trampa?','¿Dos pistas en la misma ronda? Le voy a contar a toda la familia.','Está bien, me porto bien'],states:{yes:'lugar correcto',near:'otro lugar',no:'no está'}}};
+en:{lang:'English word',wins:'Wins',gone:l=>`There’s no ${l} in this word`,short:'Not enough letters',bad:'Not in the word list',start:'Guess the 5-letter word',enter:'Enter',del:'Delete',won:['First try?! Suspicious.','Two tries? Show-off.','Nice one, Abu.','Solid. Very solid.','Cutting it close, Abu.','Last try?! My heart.'],lost:'That one was unfair. Blame me.',was:'The word was ',free:'Free play',other:'Spanish daily',again:'Play again',swap:'Play in Spanish',hint:'Hint',spot:(n,l)=>`Hint: letter ${n} is ${l}`,enough:'That’s all you get. Good luck!',cheat:['Abu! Are you cheating?!','Two hints in one round? I’m telling the whole family.','OK, I’ll behave'],states:{yes:'right spot',near:'other spot',no:'not in word'}},
+es:{lang:'Palabra en español',wins:'Ganadas',gone:l=>`La ${l} no está en la palabra`,short:'Faltan letras',bad:'No está en la lista',start:'Adivina la palabra de 5 letras',enter:'Enviar',del:'Borrar',won:['¿¡A la primera!? Sospechoso.','¿En dos? Presumido.','Muy bien, Abu.','Nada mal, nada mal.','Por poquito, Abu.','¿¡En el último!? Qué susto.'],lost:'Esa estuvo difícil. Échame la culpa.',was:'La palabra era ',free:'Juego libre',other:'Diaria en inglés',again:'Jugar otra vez',swap:'Jugar en inglés',hint:'Pista',spot:(n,l)=>`Pista: la letra ${n} es ${l}`,enough:'Ya no hay más. ¡Suerte!',cheat:['¡Abu! ¿Haciendo trampa?','¿Dos pistas en la misma ronda? Le voy a contar a toda la familia.','Está bien, me porto bien'],states:{yes:'lugar correcto',near:'otro lugar',no:'no está'}}};
 // Everything Diego says to Abu is signed.
 const by=t=>t+' -\u2060Diego'; // \u2060 keeps the hyphen and the name on one line
 const ROWS={en:['qwertyuiop','asdfghjkl','zxcvbnm'],es:['qwertyuiop','asdfghjklñ','zxcvbnm']};
@@ -1155,7 +1157,7 @@ const say=m=>{$('msg').textContent=m};
 function typed(){row(s.guesses.length).forEach((t,i)=>{const g=!cur[i]&&s.hints.includes(i);t.textContent=cur[i]||(g?s.word[i]:'');t.className=cur[i]?'full':g?'ghost':''})}
 function colorKeys(){const best={},rank={no:1,near:2,yes:3};
  for(const g of s.guesses)grade(g,s.word).forEach((c,i)=>{if(rank[c]>(rank[best[g[i]]]||0))best[g[i]]=c});
- for(const b of $('keys').querySelectorAll('[data-k]')){const c=best[b.dataset.k];b.className=c||'';if(c)b.setAttribute('aria-label',b.dataset.k+', '+T[s.lang].states[c])}}
+ for(const b of $('keys').querySelectorAll('[data-k]')){const c=best[b.dataset.k];b.className=c||'';b.toggleAttribute('aria-disabled',false);if(c==='no')b.setAttribute('aria-disabled','true');if(c)b.setAttribute('aria-label',b.dataset.k+', '+T[s.lang].states[c])}}
 const score=()=>{$('score').textContent=isDaily()?S[s.lang].streak(streak('guess-'+s.lang)):T[s.lang].wins+': '+s.wins};
 function finish(){const t=T[s.lang],w=won();$('keys').hidden=true;$('end').hidden=false;$('hint').style.visibility='hidden';say('');
  $('cheer').textContent=by(w?t.won[s.guesses.length-1]:t.lost);const m=MEAN[s.lang][s.word];$('was').textContent=t.was+s.word.toUpperCase()+(m?s.lang==='en'?` (${m})`:'. '+m:'')+(isDaily()?'. '+S[s.lang].fresh(clock().left):'');
@@ -1180,7 +1182,7 @@ function submit(){const t=T[s.lang];
 function press(k){if($('guess').hidden||busy||over()||document.querySelector('dialog[open]'))return;
  if(k==='Enter')return submit();
  if(k==='Backspace'){if(cur)play.back();cur=cur.slice(0,-1)}
- else{k=k.toLowerCase();if(k!=='ñ')k=k.normalize('NFD')[0];if(!(s.lang==='es'?/^[a-zñ]$/:/^[a-z]$/).test(k)||cur.length>4)return;cur+=k;play.pop(cur.length)}
+ else{k=k.toLowerCase();if(k!=='ñ')k=k.normalize('NFD')[0];if(!(s.lang==='es'?/^[a-zñ]$/:/^[a-z]$/).test(k))return;const z=$('keys').querySelector(`[data-k="${k}"]`);if(z?.className==='no'){play.back();shiver(z);return say(T[s.lang].gone(k.toUpperCase()))}if(cur.length>4)return;cur+=k;play.pop(cur.length)}
  say('');typed()}
 
 $('keys').onpointerdown=e=>e.preventDefault();
