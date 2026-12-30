@@ -24,10 +24,14 @@ function paint(){const t=w(),done=DAY.filter(i=>$(i).classList.contains('ok')).l
 // The first time it opens, things settle into place one after another
 function enter(){[...document.querySelectorAll('#hm>*,.hms>button')].filter(e=>e.offsetParent&&!['hmr','bunt'].includes(e.id)&&!e.classList.contains('hms')).forEach((e,i)=>anim(e,[{transform:'translateY(22px)',opacity:0},{transform:'none',opacity:1}],{duration:460,delay:40+i*38,fill:'backwards',easing:'cubic-bezier(.2,.8,.3,1)'}))}
 return{paint}})();
-// The screen stays put under the finger. Only a list that is really longer than the screen moves, and only up and down
-(()=>{let box=null,x=0,y=0;const free=e=>e.closest?.('input,textarea,select');
+// The screen stays put under the finger. Only a list that is really longer than the screen moves up and down, and only a row that is really wider moves sideways
+(()=>{let box=null,row=null,x=0,y=0;const free=e=>e.closest?.('input,textarea,select');
+const wider=e=>{for(;e&&e.nodeType===1;e=e.parentElement)if(e.scrollWidth>e.clientWidth+4&&/auto|scroll/.test(getComputedStyle(e).overflowX))return e;return null};
 const longer=e=>{for(;e&&e.nodeType===1;e=e.parentElement)if(e.scrollHeight>e.clientHeight+6&&/auto|scroll/.test(getComputedStyle(e).overflowY))return e;return null};
-document.addEventListener('touchstart',e=>{const t=e.touches[0];x=t.clientX;y=t.clientY;box=longer(e.target)},{passive:true});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];x=t.clientX;y=t.clientY;box=longer(e.target);row=wider(e.target)},{passive:true});
 document.addEventListener('touchmove',e=>{if(!e.cancelable||free(e.target))return;const t=e.touches[0],dx=t.clientX-x,dy=t.clientY-y;
+ if(row&&e.touches.length===1&&Math.abs(dx)>Math.abs(dy)){if(dx>0&&row.scrollLeft<=0||dx<0&&row.scrollLeft+row.clientWidth>=row.scrollWidth-1)e.preventDefault();return}
  if(e.touches.length>1||!box||Math.abs(dx)>Math.abs(dy)||dy>0&&box.scrollTop<=0||dy<0&&box.scrollTop+box.clientHeight>=box.scrollHeight-1)e.preventDefault()},{passive:false});
+// with a mouse, the wheel moves a row sideways
+document.addEventListener('wheel',e=>{const q=Math.abs(e.deltaY)>Math.abs(e.deltaX)&&wider(e.target);if(q&&q.scrollHeight<=q.clientHeight+6)q.scrollLeft+=e.deltaY},{passive:true});
 document.addEventListener('gesturestart',e=>e.preventDefault());})();
