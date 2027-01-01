@@ -21,7 +21,13 @@ const COATS=[
 {n:['Strawberry milk'],r:3,a:'#ffd9e2',b:'#f7a9bf',stripe:.55,muzzle:1,belly:.6,socks:.35,tip:.3,eyes:['#e77fa2','#7fc4d9']},
 {n:['Moonlight'],r:3,a:'#cfd6f2',b:'#7f8bc9',points:.75,stripe:.25,tip:.3,rim:'#e6ecff',nose:'#a99bd0',eyes:['#8f7fe0']},
 {n:['Lavender'],r:3,a:'#d9c7f2',b:'#b394dd',stripe:.5,muzzle:1,belly:.6,tip:.3,nose:'#c98fc0',eyes:['#9a7be0','#6fc0a5']},
-{n:['Golden'],r:3,a:'#f0c566',b:'#c98a2a',stripe:.6,muzzle:1,belly:.6,rim:'#fff0b0',nose:'#d98f7a',eyes:['#5fb27a']}];
+{n:['Golden'],r:3,a:'#f0c566',b:'#c98a2a',stripe:.6,muzzle:1,belly:.6,rim:'#fff0b0',nose:'#d98f7a',eyes:['#5fb27a']},
+// magic: the pattern in cat3d.js
+{n:['Lovebug'],r:4,magic:1,a:'#ffc4d8',b:'#f2437f',c:'#ff8db4',muzzle:1,socks:.3,nose:'#e8457c',rim:'#ffd0e2',eyes:['#d6336c','#8a5be0']},
+{n:['Galaxy'],r:4,magic:2,a:'#2a1f5c',b:'#8a3fd1',c:'#2fb6c9',nose:'#b77be8',whisk:'#e8e4ff',rim:'#b9a4ff',eyes:['#7fe9ff','#ffb3f4']},
+{n:['Rainbow'],r:4,magic:3,a:'#fffafc',b:'#ffd9ec',c:'#cfe8ff',nose:'#ff9ec0',rim:'#ffffff',eyes:['#4fb3f0','#a06be8']},
+{n:['Ember'],r:4,magic:4,a:'#2c2428',b:'#ff5a14',c:'#ffc23d',nose:'#ff7a3c',whisk:'#ffd9a8',rim:'#ff9a5c',eyes:['#ffb21f','#ff6a2a']},
+{n:['Forest spirit'],r:4,magic:5,a:'#a6d9a4',b:'#2f8a55',c:'#fff6fb',muzzle:1,belly:.25,nose:'#e59aa8',rim:'#e9ffd9',eyes:['#e0a92e','#3fae8a']}];
 // f: favorite toy, z: favorite place to be petted, w: favorite food
 const SOUL=[{k:'play',n:['Playful'],d:['Everything is a toy. Including my hoodie strings.'],v:1.35},{k:'sleepy',n:['Sleepy'],d:['Professional napper. So, basically you.'],v:.7},{k:'shy',n:['Shy'],d:['Shy at first. Then never leaves your side. I relate.'],v:.9},{k:'brave',n:['Brave'],d:['Once fought a vacuum cleaner. Won.'],v:1.15},{k:'greedy',n:['Hungry'],d:['Gets hangry. You two will get along.'],v:.95},{k:'chatty',n:['Chatty'],d:['Has opinions about everything. Remind you of anyone?'],v:1.05}];
 const NAMES=['Mochi','Luna','Peaches','Biscuit','Nube','Kiwi','Olive','Churro','Pepper','Coco','Maple','Mango','Pickles','Rosie','Taro','Honey','Waffles','Olive','Poppy','Bean','Miso','Daisy','Simba','Pancake','Nala','Tofu','Cookie','Clementine','Frida','Pudding'];
