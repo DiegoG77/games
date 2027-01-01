@@ -12,6 +12,7 @@ PLAY="""()=>{s.lang='en';s.met=s.met2=s.met3=s.met4=s.met9=true;s.wins=7;const d
  start(12);bx().cur.found=[lev().words[0][0]];s.soup.en.done=12;Hub.start('tangle',3);Hub.start('links',2);Hub.start('geo',1);Spin.start(4,true);Jong.start(2,true);s.owe={n:6,bag:[3,4]};s.poker.roll=7777;s.poker.learn=4;s.th.got=['rose','lemon'];s.th.on='rose';
  s.chess.lv[2]=3;s.chess.cur={o:3,c:0,ms:['e2e4','e7e5'],log:[],h:0};s.buzz.met=1;s.buzz.wins=4;s.buzz.streak=2;s.buzz.best=8800;
  if(window.Cats||typeof Cats!=='undefined'){s.cats.co=432;s.cats.cats=[{id:1,n:'Zoe',c:2,so:1,x:333,b:{fluff:.5,ear:1,chub:0},at:Date.now(),need:{}}]}
+ if(typeof Big!=='undefined'){Big.S().met=1;const r=Big.open(2);r.a[0]='q';r.a[1]='z';r.ms=61000;r.on=1;Big.mem().d[5]={ms:900000,h:2,ck:1}}
  s.ins=1;menu();save();Keep.flush();return JSON.stringify(s)}"""
 def lost(a,b,p=''):
     if isinstance(a,dict)and isinstance(b,dict):return[x for k in a if k not in('at','noted')for x in(lost(a[k],b[k],p+'.'+k)if k in b else[p+'.'+k+' is gone'])]
@@ -42,6 +43,6 @@ with sync_playwright()as p:
         if not g.evaluate('async c=>!!await Keep.peek(c)',code):why.append('a save code from before no longer works')
         # and games left half done can go on
         g.evaluate("()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());start(12);Jong.start(2);Spin.start(4);Hub.start('tangle',3);Hub.start('links',2);menu()}");g.wait_for_timeout(600)
-        g.close();g=c.new_page();g.on('pageerror',err);g.goto(U);g.wait_for_timeout(1500);z=json.loads(g.evaluate('JSON.stringify(s)'));why+=[x for x in lost({k:old[k]for k in('wins','daily','cats','poker','th','owe','chess','buzz')if k in old},z)]
+        g.close();g=c.new_page();g.on('pageerror',err);g.goto(U);g.wait_for_timeout(1500);z=json.loads(g.evaluate('JSON.stringify(s)'));why+=[x for x in lost({k:old[k]for k in('wins','daily','cats','poker','th','owe','chess','buzz','big')if k in old},z)]
         why+=['error on the page: '+e for e in E];bad+=bool(why);print(n,'PROGRESS WOULD BE LOST'if why else'keeps everything',f'({v0} to {v1})');[print('   ',x)for x in why[:12]];c.close()
 sys.exit(1 if bad else 0)

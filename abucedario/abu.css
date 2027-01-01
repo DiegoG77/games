@@ -44,3 +44,6 @@ h2,header strong,#cont,#jgo{font-family:"Zilla Slab",Rockwell,Georgia,serif;lett
 
 /* The quiz show: navy and brass */
 #buzz,#bzd{--bz0:#07141f;--bz1:#14304b;--bz2:#255273;--bzc:#17395a;--bzl:#4a7899;--bzi:#fbf5e6;--bzs:#c0d2de;--bzy:#e8c06a;--bzg:#5f9bb5;--bzr:#b8392b;--bzk:#74201a;--bzo:#86b873}.bzc button{background:linear-gradient(#1d4468,#17395a)}#bzA button{color:#14304b;box-shadow:0 4px 0 #a9bac6}#bzA .no{color:#fff;box-shadow:0 4px 0 #74201a}#bzA .ok{box-shadow:0 4px 0 #4d7a3b}.bzp em{color:#14304b}#bzZ{background:linear-gradient(#7d8b97,#5e6d7a);box-shadow:0 11px 0 #3b4751,0 24px 34px -14px #000}#bzZ.on{background:linear-gradient(#cf4c3c,var(--bzr) 60%);box-shadow:0 11px 0 var(--bzk),0 24px 40px -12px #000,0 0 40px #cf4c3c66}#hm #g11{background:radial-gradient(90% 150% at 82% -10%,#3b6f94,#17395a 55%,#0b1f31);color:#fbf5e6}#hm #g11 small{color:#ecd3a0}
+
+/* The big crossword: chart paper */
+#hm2 #g12{background:linear-gradient(100deg,#f7f1e1,#e6dabd);box-shadow:inset 0 0 0 1.5px #b99a5b,0 14px 26px -16px #000}#hm #g12 b{color:#14304b}#hm #g12 small{color:#4a4a42}
