@@ -44,7 +44,7 @@ if 1:
             x=one(x,"lasts=()=>cloud?'yes':!APPLE||!framed?'yes':crumbs()?'week':'no'","lasts=()=>!APPLE||navigator.standalone===true?'yes':'week'")
             # the first time a new version opens, it sets the save aside exactly as the version before left it
             ver=hashlib.sha1(b''.join(open(src+'/'+g,'rb').read() for g in ['index.html']+sorted(need))).hexdigest()[:10]
-            x=one(x,"if(o){born=o.at||0;put(KEY+'-b',raw)","if(o){if(get(KEY+'-ver')!=='"+ver+"'){put(KEY+'-was',raw);put(KEY+'-ver','"+ver+"')}born=o.at||0;put(KEY+'-b',raw)")
+            x=one(x,"if(o){for(const c of o.cats","if(o){if(get(KEY+'-ver')!=='"+ver+"'){put(KEY+'-was',raw);put(KEY+'-ver','"+ver+"')}for(const c of o.cats")
             i=x.index('// WHY THERE ARE');j=x.index('// FOR EVERY UPDATE');x=x[:i]+'// The save lives on this device, in localStorage, IndexedDB and cookies. On an iPhone, the Home Screen app keeps its own, apart from Safari.\n//\n'+x[j:]
         if f=='keepui.js':
             x=one(x,"l==='no'?empty?w().back_:w().risk:w().on","empty?w().back_:w().on")

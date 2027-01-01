@@ -25,7 +25,7 @@ let cloud=null,sent='',born=0,up=0;async function reach(){try{if(!window.claude?
 async function lift(now){if(!cloud||!last||last===sent||stale)return;const n=Date.now();if(!now&&n-up<6000){clearTimeout(lift.t);lift.t=setTimeout(()=>lift(1),6000);return}up=n;const x=last;try{const c=await code();await cloud.set({at:JSON.parse(x).at||n,code:c});sent=x}catch(e){console.warn(e)}}
 let told=null;
 // ---------- Opening. Whatever is readable comes back; a damaged save is set aside, never written over
-function load(key){KEY=key;const raw=get(KEY),o=read(raw);if(o){if(get(KEY+'-ver')!=='d7354b8008'){put(KEY+'-was',raw);put(KEY+'-ver','d7354b8008')}born=o.at||0;put(KEY+'-b',raw);last=raw;setTimeout(reach,60);setTimeout(mirror,1500);ask();return o}
+function load(key){KEY=key;const raw=get(KEY),o=read(raw);if(o){if(get(KEY+'-ver')!=='28c967abad'){put(KEY+'-was',raw);put(KEY+'-ver','28c967abad')}for(const c of o.cats?.cats||[])delete c.ph_;born=o.at||0;last=JSON.stringify(o);put(KEY+'-b',last);setTimeout(reach,60);setTimeout(mirror,1500);ask();return o}
  if(raw)put(KEY+'-bad',raw);const b=read(get(KEY+'-b'));if(b){born=b.at||0;put(KEY,JSON.stringify(b));setTimeout(reach,60);return b}
  // Nothing here. Before starting from zero, look in the second place
  blank=hold=true;const go=x=>{if(!hold)return;const o=read(x);if(o&&put(KEY,x)&&get(KEY)===x){stale=true;location.reload();return}hold=false;if(last){put(KEY,last);mirror()}};
