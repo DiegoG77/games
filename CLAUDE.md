@@ -1,6 +1,6 @@
 # The family's games
 
-Five games, each a public Claude artifact and also a website here (GitHub Pages, branch `main`, root folder).
+Six games, each a Claude artifact and also a website here (GitHub Pages, branch `main`, root folder).
 
 | Folder | Artifact slug |
 |---|---|
@@ -9,6 +9,7 @@ Five games, each a public Claude artifact and also a website here (GitHub Pages,
 | abcece | 9c44106a-d1b5-407a-8dd5-ee141f34a28f |
 | diegocade | 9e7929e5-ae77-43ea-8449-b6a6376ffb4b |
 | abucedario | 4576ff9e-1f8b-4702-bc63-bca6c351ade1 |
+| gabicedario | 7a263060-c0f0-4ecf-be9b-2e5dd786751b |
 
 **Whenever an artifact is updated, its website is updated in the same turn** (Diego asked for this). The artifact is the source: never edit a game inside these folders by hand.
 
