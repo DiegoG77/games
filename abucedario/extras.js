@@ -67,7 +67,7 @@ const play={
  soup:()=>{play.big();[260,330,290,380].forEach((f,i)=>bubble(f,1.7+i*.11,.1))},
  streak:()=>{run([5,7],.13,.7,.13)}};
 // A light tap for the ordinary buttons. Letters, hints and the like have sounds of their own.
-addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.closest('#keys,#bowl,#slot,#sq,#pad,.tools,#bridge,#jb,#jtools,#spin,#tangle,#links,#cross,#trivia,#geo,#gmd,#poker,#pschool,#chess,#buzz,#bigd,.own')||['clue','free','hint','snd','more','nb','lnext'].includes(b.id))return;b.closest('#pager')?play.page():play.tap()});
+addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.closest('#keys,#bowl,#slot,#sq,#pad,.tools,#bridge,#jb,#jtools,#spin,#tangle,#links,#cross,#trivia,#geo,#gmd,#poker,#pschool,#chess,#buzz,#bigd,#tav,#tvd,.own')||['clue','free','hint','snd','more','nb','lnext'].includes(b.id))return;b.closest('#pager')?play.page():play.tap()});
 function soundLabel(){const b=$('snd');b.setAttribute('aria-pressed',!s.mute);b.setAttribute('aria-label',X[s.lang].sound[0]);b.querySelector('.w').style.display=s.mute?'none':'';b.querySelector('.x').style.display=s.mute?'':'none'}
 $('snd').onclick=()=>{s.mute=!s.mute;save();soundLabel();if(s.mute){ac?.close();ac=null;tune=null}else{wake();setTimeout(play.word,120)}};
 

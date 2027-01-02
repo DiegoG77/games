@@ -47,3 +47,6 @@ h2,header strong,#cont,#jgo{font-family:"Zilla Slab",Rockwell,Georgia,serif;lett
 
 /* The big crossword: chart paper */
 #hm2 #g12{background:linear-gradient(100deg,#f7f1e1,#e6dabd);box-shadow:inset 0 0 0 1.5px #b99a5b,0 14px 26px -16px #000}#hm #g12 b{color:#14304b}#hm #g12 small{color:#4a4a42}
+
+/* Abu's tavern: dark wood and brass */
+#tav,#tvd{--mn:#1f4a6b}#tav .mn{box-shadow:0 4px 0 #12304a}#tvd .mn{background:#1f4a6b;box-shadow:0 4px 0 #12304a}#tvT,body:has(#tav:not([hidden])) #bar{background:#14283c}#tvG{background:#34506a}#tav .tvx.cur{box-shadow:0 0 0 3px #c9a14a}.tvnp{color:light-dark(#1f4a6b,#a9cdea)}#tav .tvit .sel{box-shadow:inset 0 0 0 3px #c9a14a}#tvR{background:#14283cf2}#hm #g13{background:linear-gradient(100deg,#14283c,#6b4a24)}
