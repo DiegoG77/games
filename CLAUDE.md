@@ -9,7 +9,7 @@ Six games, each a Claude artifact and also a website here (GitHub Pages, branch 
 | abcece | 9c44106a-d1b5-407a-8dd5-ee141f34a28f |
 | diegocade | 9e7929e5-ae77-43ea-8449-b6a6376ffb4b |
 | abucedario | 4576ff9e-1f8b-4702-bc63-bca6c351ade1 |
-| gabicedario | 7a263060-c0f0-4ecf-be9b-2e5dd786751b |
+| gabbycedario | 7a263060-c0f0-4ecf-be9b-2e5dd786751b |
 
 **Whenever an artifact is updated, its website is updated in the same turn** (Diego asked for this). The artifact is the source: never edit a game inside these folders by hand.
 
@@ -25,3 +25,4 @@ Things that must stay true:
 - The first time a new version opens, it sets the save aside untouched under `KEY-was`, in case something has to be recovered.
 - `sw.js` gets a new version on every build, and that is what makes phones update. An open game waits until its player is on the menu.
 - What only the websites have (install help, updates, offline) lives in `_tools/site.js`, `site.css` and `sw.js`.
+- Gabbycedario's save key is `gabicedario-1` (the first spelling) and stays that way. The folder `gabicedario` only sends old links to `gabbycedario`.

@@ -7,7 +7,7 @@ For each game: opens the version that is published now (git HEAD), plays, leaves
 phone, and compares the whole save, field by field. Anything gone or changed is an error, and then the update must not go out."""
 import sys,os,json,subprocess,shutil,tempfile,threading,http.server,functools,re
 from playwright.sync_api import sync_playwright
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));ALL=['abicedario','momcabulary','abcece','diegocade','abucedario','gabicedario'];names=sys.argv[1:] or ALL
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));ALL=['abicedario','momcabulary','abcece','diegocade','abucedario','gabbycedario'];names=sys.argv[1:] or ALL
 PLAY="""()=>{s.lang='en';s.met=s.met2=s.met3=s.met4=s.met9=true;s.wins=7;const d=clock().day;for(let k=d-3;k<=d;k++)for(const g of['guess','soup','tangle','links','cross','mini','trivia','geo'])keepStreak(g+'-en',k);
  start(12);bx().cur.found=[lev().words[0][0]];s.soup.en.done=12;Hub.start('tangle',3);Hub.start('links',2);Hub.start('geo',1);Spin.start(4,true);Jong.start(2,true);s.owe={n:6,bag:[3,4]};s.poker.roll=7777;s.poker.learn=4;s.th.got=['rose','lemon'];s.th.on='rose';
  s.chess.lv[2]=3;s.chess.cur={o:3,c:0,ms:['e2e4','e7e5'],log:[],h:0};s.buzz.met=1;s.buzz.wins=4;s.buzz.streak=2;s.buzz.best=8800;

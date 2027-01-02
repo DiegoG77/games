@@ -6,7 +6,7 @@
 Icons and fonts are already in each site's folder and are kept."""
 import os,re,json,shutil,hashlib,subprocess,sys
 H=os.path.dirname(os.path.abspath(__file__))+'/';O=os.path.dirname(H[:-1])+'/'
-SITES={'abicedario':('Abicedario','#b5175e','es'),'momcabulary':('Momcabulary','#b5175e','en'),'abcece':('ABCece','#b5175e','en'),'diegocade':('Diegocade','#0f1318','en'),'abucedario':('Abucedario','#1f4468','es'),'gabicedario':('Gabicedario','#6a3fb0','en')}
+SITES={'abicedario':('Abicedario','#b5175e','es'),'momcabulary':('Momcabulary','#b5175e','en'),'abcece':('ABCece','#b5175e','en'),'diegocade':('Diegocade','#0f1318','en'),'abucedario':('Abucedario','#1f4468','es'),'gabbycedario':('Gabbycedario','#6a3fb0','en')}
 FACES=[('Fraunces','500 600','fraunces.woff2'),('Fredoka','300 700','fredoka.woff2')]+[(n,w,f'{p}-{w}.woff2') for n,p,W in(('Russo One','russo-one',(400,)),('Chakra Petch','chakra-petch',(500,600,700)),('Zilla Slab','zilla-slab',(500,600,700)),('Fira Sans','fira-sans',(500,600,700))) for w in W]
 def fonts(url,d):
     want=[x for x in FACES if x[0].replace(' ','+') in url];known={x[0].replace(' ','+') for x in FACES}
