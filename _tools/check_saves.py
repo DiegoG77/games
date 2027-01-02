@@ -14,7 +14,7 @@ PLAY="""()=>{s.lang='en';s.met=s.met2=s.met3=s.met4=s.met9=true;s.wins=7;const d
  if(window.Cats||typeof Cats!=='undefined'){s.cats.co=432;s.cats.cats=[{id:1,n:'Zoe',c:2,so:1,x:333,b:{fluff:.5,ear:1,chub:0},at:Date.now(),need:{}}]}
  if(typeof Big!=='undefined'){Big.S().met=1;const r=Big.open(2);r.a[0]='q';r.a[1]='z';r.ms=61000;r.on=1;Big.mem().d[5]={ms:900000,h:2,ck:1}}
  if(typeof Town!=='undefined'){const t=Town.S();t.gem={0:3,17:1};t.gs=[0,17];t.fish={4:22};t.cafe=6;t.mine=5;t.roof=321;t.spin=20400;t.sets=[1];s.cats.own=['xla','xw6']}
- if(typeof Tavern!=='undefined'){s.tav={n:13,st:{0:3,1:2,12:1},co:777,sp:5,up:{broom:2,cook:1,d_rug:1},own:{dress:{2:1},pet:{0:1}},look:{dress:2,hat:0,hair:1,hairc:3,pet:0,theme:0},sv:140,seen:{r:1,p0:1}}}
+ if(typeof Tavern!=='undefined'){s.tav={n:13,st:{0:3,1:2,12:1},co:777,sp:5,up:{broom:2,cook:1,d_rug:1},own:{dress:{2:1},pet:{0:1}},look:{dress:2,hat:0,hair:1,hairc:3,pet:0,theme:0},sv:140,mus:0,wt:2,seen:{r:1,p0:1}}}
  s.ins=1;menu();save();Keep.flush();return JSON.stringify(s)}"""
 def lost(a,b,p=''):
     if isinstance(a,dict)and isinstance(b,dict):return[x for k in a if k not in('at','noted')for x in(lost(a[k],b[k],p+'.'+k)if k in b else[p+'.'+k+' is gone'])]
